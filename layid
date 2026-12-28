@@ -1,0 +1,10 @@
+(() => {
+  const $ = window.jQuery || window.$;
+  const val = ($('#id_sv').val() || '').trim();
+  const m = [...document.querySelectorAll('input[id^="h_chonhp_"], [onclick*="~^~"], [onchange*="~^~"], a[href*="~^~"]')]
+    .map(n => `${n.value || ''} ${n.getAttribute('onclick') || ''} ${n.getAttribute('onchange') || ''} ${n.getAttribute('href') || ''}`)
+    .map(s => s.match(/([^\s'"(,;&]+?)~\^~/))
+    .find(Boolean);
+  console.log('#id_sv:', $('#id_sv').length ? (val || '(RONG)') : '(KHONG CO)');
+  console.log('id_sv goi y:', m ? m[1] : '(KHONG THAY)');
+})();
